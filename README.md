@@ -12,19 +12,31 @@ Requires macOS 26 or later.
 
 ## Install
 
-1. Clone the repo and open `VSWidget.xcodeproj` in Xcode.
-2. Build the `VSWidget` scheme in Release (Product > Archive, or just Build) and copy `VSWidget.app` into `/Applications`.
-3. Open VSWidget once, then right-click the desktop, choose **Edit Widgets** and search for **VS Code**.
+1. Download the `.dmg` file from the [latest release](https://github.com/Jakobsen123/VSWidget/releases/latest).
+2. Open it and drag VSWidget into Applications.
+3. Open VSWidget from Applications. The app isn't notarized by Apple, so the first time macOS will say it can't be verified. Click **Done**, then go to **System Settings > Privacy & Security**, scroll down and click **Open Anyway**.
+4. Right-click the desktop, choose **Edit Widgets** and search for **VS Code**.
 
-From the terminal:
+You only have to do step 3 once.
+
+### Build it yourself
+
+Open `VSWidget.xcodeproj` in Xcode and build, or run:
 
 ```sh
-xcodebuild -project VSWidget.xcodeproj -scheme VSWidget -configuration Release -derivedDataPath build
-cp -R build/Build/Products/Release/VSWidget.app /Applications/
-open /Applications/VSWidget.app
+scripts/make-dmg.sh
 ```
 
-The project signs to run locally, so you don't need a developer account. If you'd rather sign with your own team, set it in the Signing & Capabilities tab.
+That builds the app and writes a disk image to `dist/`. The project signs to run locally, so you don't need a developer account.
+
+### Releasing
+
+Push a version tag and GitHub Actions builds the disk image and publishes a release:
+
+```sh
+git tag v1.1.0
+git push origin v1.1.0
+```
 
 ## How it works
 
