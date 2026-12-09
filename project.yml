@@ -1,0 +1,72 @@
+name: VSWidget
+
+options:
+  bundleIdPrefix: io.github.jakobsen123
+  deploymentTarget:
+    macOS: "26.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "6.0"
+    # Signs to run locally so anyone can build without an Apple developer account.
+    # Set DEVELOPMENT_TEAM and change the identity to "Apple Development" if you prefer.
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: "-"
+    DEVELOPMENT_TEAM: ""
+    ENABLE_HARDENED_RUNTIME: NO
+
+targets:
+  VSWidget:
+    type: application
+    platform: macOS
+    sources:
+      - App
+      - Shared
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: VSWidget
+        LSApplicationCategoryType: public.app-category.developer-tools
+        LSUIElement: true
+        NSHumanReadableCopyright: "MIT License"
+        CFBundleURLTypes:
+          - CFBundleURLName: io.github.jakobsen123.VSWidget
+            CFBundleURLSchemes: [vswidget]
+    entitlements:
+      path: App/VSWidget.entitlements
+      properties: {}
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.jakobsen123.VSWidget
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    dependencies:
+      - target: VSWidgetExtension
+
+  VSWidgetExtension:
+    type: app-extension
+    platform: macOS
+    sources:
+      - Widget
+      - Shared
+    info:
+      path: Widget/Info.plist
+      properties:
+        CFBundleDisplayName: VSWidget
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    entitlements:
+      path: Widget/VSWidgetExtension.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        # Lets the widget read VS Code's list of recently opened projects.
+        com.apple.security.temporary-exception.files.home-relative-path.read-only:
+          - /Library/Application Support/Code/User/globalStorage/
+          - /Library/Application Support/Code - Insiders/User/globalStorage/
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.jakobsen123.VSWidget.Widget
+        SKIP_INSTALL: YES
+        OTHER_LDFLAGS: -lsqlite3
