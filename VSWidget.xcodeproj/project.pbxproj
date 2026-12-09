@@ -14,6 +14,7 @@
 		57378131D9FBEB7FA4D19E05 /* VSWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = AF814B05C905659113C9A6B6 /* VSWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		6BE5AC4DEAD31D8B695F5FF6 /* VSWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B855CF2708288F38ADB3300 /* VSWidget.swift */; };
 		A05CCD77750D27EA3F3C640B /* WidgetAction.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D055F9606AA29E42CAB3B0B /* WidgetAction.swift */; };
+		A43216919C7D914CF3606D2A /* Views.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDE74800106C2F7FDAA0DE66 /* Views.swift */; };
 		B8A11C0F1B3D07AF378CADD4 /* WidgetAction.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D055F9606AA29E42CAB3B0B /* WidgetAction.swift */; };
 		D2190805C54D5D40BA94FF97 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D895A389DA293DD162BA33A /* AppDelegate.swift */; };
 		D5893ABF0AFB6EC1C3F94B03 /* AboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF73C543DEFF3C5121CC6AD8 /* AboutView.swift */; };
@@ -56,6 +57,7 @@
 		AF814B05C905659113C9A6B6 /* VSWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = VSWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		C67CD1C60B563B7429C637F0 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		D55B6A62E0961E40E50967E8 /* VSWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = VSWidget.entitlements; sourceTree = "<group>"; };
+		DDE74800106C2F7FDAA0DE66 /* Views.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views.swift; sourceTree = "<group>"; };
 		DE71C3C0BB36A88797F07FF8 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		DF73C543DEFF3C5121CC6AD8 /* AboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -74,6 +76,7 @@
 			children = (
 				C67CD1C60B563B7429C637F0 /* Info.plist */,
 				554B92BC82BFE71B957BB803 /* RecentProjects.swift */,
+				DDE74800106C2F7FDAA0DE66 /* Views.swift */,
 				6B855CF2708288F38ADB3300 /* VSWidget.swift */,
 				08F2B1FC761F8F6C8596741E /* VSWidgetExtension.entitlements */,
 			);
@@ -222,6 +225,7 @@
 			files = (
 				2CA931AF8A66604A63B3A161 /* RecentProjects.swift in Sources */,
 				6BE5AC4DEAD31D8B695F5FF6 /* VSWidget.swift in Sources */,
+				A43216919C7D914CF3606D2A /* Views.swift in Sources */,
 				B8A11C0F1B3D07AF378CADD4 /* WidgetAction.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

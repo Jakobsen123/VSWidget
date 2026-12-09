@@ -36,8 +36,10 @@ Widgets can't show file dialogs or launch other apps, so the widget opens `vswid
 | `vswidget://open-folder` | Shows a folder picker and opens the folder in VS Code |
 | `vswidget://new-window` | Runs `code --new-window` |
 | `vswidget://clone` | Asks for a repository URL (prefilled from the clipboard) and hands it to VS Code's clone flow |
+| `vswidget://open?uri=…` | Opens a recent project (remote ones through `code --folder-uri`) |
+| `vswidget://launch` | Brings VS Code to the front, used when you click the widget background |
 
-The app has no Dock icon and quits as soon as it's done. Recent projects open directly through VS Code's `vscode://` links.
+The app has no Dock icon and quits as soon as it's done.
 
 The widget reads `~/Library/Application Support/Code/User/globalStorage` (read-only) to get the recent list. VS Code Insiders is supported too.
 

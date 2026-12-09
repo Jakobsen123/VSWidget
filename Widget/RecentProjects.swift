@@ -8,7 +8,8 @@ struct RecentProject: Hashable, Sendable {
     let detail: String
     let kind: Kind
     let isRemote: Bool
-    let openURL: URL
+    /// A file:// URL, or a vscode-remote:// URI for remote projects.
+    let uri: URL
 
     var symbol: String {
         if isRemote { return "server.rack" }
@@ -137,7 +138,7 @@ enum RecentProjects {
                 detail: abbreviateHome((path as NSString).deletingLastPathComponent),
                 kind: entry.kind,
                 isRemote: false,
-                openURL: vscodeURL("file" + path)
+                uri: URL(filePath: path)
             )
         case "vscode-remote":
             let authority = entry.remoteAuthority
@@ -149,16 +150,18 @@ enum RecentProjects {
                 detail: describeRemote(authority),
                 kind: entry.kind,
                 isRemote: true,
-                openURL: vscodeURL("vscode-remote/" + authority + path)
+                uri: remoteURI(authority: authority, path: path)
             )
         default:
             return nil
         }
     }
 
-    private static func vscodeURL(_ rest: String) -> URL {
-        let encoded = rest.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? rest
-        return URL(string: "vscode://" + encoded)!
+    private static func remoteURI(authority: String, path: String) -> URL {
+        // Same shape VS Code uses itself, e.g. vscode-remote://ssh-remote%2Bhost/path
+        let host = authority.replacingOccurrences(of: "+", with: "%2B")
+        let encodedPath = path.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? path
+        return URL(string: "vscode-remote://" + host + encodedPath)!
     }
 
     private static func abbreviateHome(_ path: String) -> String {

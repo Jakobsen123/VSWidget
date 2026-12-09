@@ -8,6 +8,7 @@ import WidgetKit
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
     private var handledURL = false
+    private var openedAtLaunch = false
     private var window: NSWindow?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
@@ -15,13 +16,21 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
         // URL launches deliver the URL right after launch; give it a moment before
         // deciding the user opened the app directly.
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { [self] in
-            if !handledURL { showWindow() }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1) { [self] in
+            if !handledURL {
+                openedAtLaunch = true
+                showWindow()
+            }
         }
     }
 
     func application(_ application: NSApplication, open urls: [URL]) {
         handledURL = true
+        // A slow launch can show the window before the URL arrives; it wasn't wanted.
+        if openedAtLaunch {
+            openedAtLaunch = false
+            window?.orderOut(nil)
+        }
         guard let action = urls.lazy.compactMap(WidgetAction.init(url:)).first else { return }
 
         Task {

@@ -30,6 +30,16 @@ enum VSCode {
                let url = URL(string: "vscode://vscode.git/clone?url=" + (repo.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? repo)) {
                 await open(url, with: appURL)
             }
+        case .launch:
+            let config = NSWorkspace.OpenConfiguration()
+            config.activates = true
+            _ = try? await NSWorkspace.shared.openApplication(at: appURL, configuration: config)
+        case .open(let uri, let isFolder):
+            if uri.isFileURL {
+                await open(uri, with: appURL)
+            } else {
+                runCLI(appURL: appURL, arguments: [isFolder ? "--folder-uri" : "--file-uri", uri.absoluteString])
+            }
         }
     }
 
